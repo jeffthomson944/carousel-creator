@@ -1,90 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Injected from brand config - with dark mode defaults */
+  /* Injected from brand config */
   --color-primary: {{brand.colors.primary}};
   --color-secondary: {{brand.colors.secondary}};
   --color-accent: {{brand.colors.accent}};
   
-  /* Template-defined typography - BOLDER */
-  --font-heading: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  /* Typography */
+  --font-heading: 'JetBrains Mono', 'Fira Code', monospace;
   --font-body: 'Inter', -apple-system, sans-serif;
-  --font-ui: 'Inter', -apple-system, sans-serif;
   
-  /* Template spacing/sizing */
+  /* Dimensions */
   --slide-width: 1080px;
   --slide-height: 1080px;
-  --space-xs: 8px;
-  --space-sm: 16px;
-  --space-md: 24px;
-  --space-lg: 48px;
-  --space-xl: 64px;
-  
-  /* Syntax highlighting colors - VS Code Dark+ inspired */
-  --syntax-keyword: #569CD6;
-  --syntax-string: #CE9178;
-  --syntax-comment: #6A9955;
-  --syntax-function: #DCDCAA;
-  --syntax-variable: #9CDCFE;
-  --syntax-number: #B5CEA8;
-  --syntax-operator: #D4D4D4;
-  
-  /* Dark theme backgrounds */
-  --bg-dark: #0D1117;
-  --bg-darker: #010409;
-  --bg-terminal: #161B22;
-  --bg-sidebar: #21262D;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #010409;
+  background: #0D1117;
   font-family: var(--font-body);
   color: #E6EDF3;
   -webkit-font-smoothing: antialiased;
 }
 
-.deck {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
+.deck { display: flex; flex-direction: column; }
 
 .slide {
   width: var(--slide-width);
   height: var(--slide-height);
-  background: var(--bg-dark);
+  background: #0D1117;
   position: relative;
   page-break-after: always;
   overflow: hidden;
-  border: 2px solid #30363D;
 }
 
 .slide-inner {
   height: 100%;
-  padding: 60px 70px;
+  padding: 50px 70px 40px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
-/* Terminal header - BOLD */
+/* Terminal Header */
 .terminal-header {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 0 20px 0;
-  border-bottom: 2px solid #30363D;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 60px;
 }
 
 .terminal-buttons {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .terminal-buttons .btn {
@@ -97,306 +66,201 @@ body {
 .terminal-buttons .minimize { background: #ffbd2e; }
 .terminal-buttons .maximize { background: #27c93f; }
 
-.terminal-title {
-  font-family: var(--font-ui);
-  font-size: 15px;
-  color: #7D8590;
-  margin-left: 8px;
+/* COVER SLIDE */
+.cover-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 80px;
+}
+
+.cover .author-tag {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: #6A9955;
+  margin-bottom: 20px;
   font-weight: 600;
 }
 
-/* Syntax highlighting classes */
-.keyword { color: var(--syntax-keyword); font-weight: 700; }
-.string { color: var(--syntax-string); font-weight: 600; }
-.comment { color: var(--syntax-comment); }
-.function { color: var(--syntax-function); font-weight: 700; }
-.variable { color: var(--syntax-variable); font-weight: 600; }
-.number { color: var(--syntax-number); }
-.method-name { color: var(--syntax-function); font-weight: 700; }
-
-/* Highlight.js VS Code Dark+ theme classes */
-.hljs-keyword { color: #569CD6 !important; font-weight: 700; }
-.hljs-string { color: #CE9178 !important; font-weight: 600; }
-.hljs-comment { color: #6A9955 !important; }
-.hljs-variable { color: #9CDCFE !important; font-weight: 600; }
-.hljs-title { color: #DCDCAA !important; font-weight: 700; }
-.hljs-attr { color: #9CDCFE !important; }
-.hljs-built_in { color: #DCDCAA !important; }
-.hljs-number { color: #B5CEA8 !important; }
-.hljs-operator { color: #D4D4D4 !important; }
-.hljs-punctuation { color: #D4D4D4 !important; }
-.hljs-property { color: #9CDCFE !important; }
-.hljs-literal { color: #569CD6 !important; }
-.hljs-params { color: #9CDCFE !important; }
-.hljs-function { color: #DCDCAA !important; font-weight: 700; }
-.hljs-class { color: #4EC9B0 !important; }
-.hljs-meta { color: #808080 !important; }
-.hljs-tag { color: #569CD6 !important; }
-.hljs-name { color: #9CDCFE !important; }
-.hljs-regexp { color: #D16969 !important; }
-.hljs-selector-tag { color: #D7BA7D !important; }
-.hljs-selector-class { color: #D7BA7D !important; }
-.hljs-selector-id { color: #D7BA7D !important; }
-.hljs-attribute { color: #9CDCFE !important; }
-.hljs-section { color: #DCDCAA !important; }
-.hljs-bullet { color: #D4D4D4 !important; }
-.hljs-emphasis { color: #D4D4D4 !important; font-style: italic; }
-.hljs-strong { color: #569CD6 !important; font-weight: bold; }
-.hljs-link { color: #3794FF !important; text-decoration: underline; }
-.hljs-quote { color: #6A9955 !important; font-style: italic; }
-.hljs-code { color: #D4D4D4 !important; }
-
-/* Cover slide - BOLD */
 .cover h1 {
   font-family: var(--font-heading);
-  font-size: 64px;
-  line-height: 1.15;
-  margin: 20px 0 0 0;
-  color: var(--syntax-comment);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.cover .code-comment {
-  font-size: 18px;
-  color: var(--syntax-comment);
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-
-.cover .code-snippet {
-  margin-top: 48px;
-  font-size: 22px;
-  font-family: var(--font-heading);
-}
-
-.cover-content {
-  margin-top: 60px;
-  flex: 1;
-}
-
-/* Content slides - BOLDER */
-.title-wrapper {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  margin: 28px 0 24px;
-}
-
-.line-num {
-  font-size: 18px;
-  color: #484F58;
-  font-family: var(--font-heading);
-  min-width: 32px;
-  text-align: right;
-  user-select: none;
+  font-size: 68px;
+  line-height: 1.1;
+  margin: 0 0 24px 0;
+  color: var(--color-primary);
   font-weight: 700;
 }
 
-.content h2,
-.cta h2 {
+.cover .subtitle {
+  font-family: var(--font-body);
+  font-size: 32px;
+  color: #8B949E;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* CONTENT SLIDE */
+.content-title {
   font-family: var(--font-heading);
-  font-size: 42px;
-  margin: 0;
-  color: var(--syntax-comment);
+  font-size: 44px;
+  margin: 0 0 32px 0;
+  padding-bottom: 20px;
+  border-bottom: 3px solid var(--color-primary);
+  color: var(--color-primary);
   font-weight: 700;
-  letter-spacing: -0.01em;
 }
 
 .body {
-  font-size: 24px;
-  line-height: 1.6;
-  color: var(--color-accent);
-  font-family: var(--font-body);
-  font-weight: 500;
+  flex: 1;
+  font-size: 26px;
+  line-height: 1.7;
+  color: #E6EDF3;
+}
+
+.body p {
+  margin: 0 0 20px 0;
+  color: #E6EDF3;
 }
 
 .body ul {
-  padding-left: 0;
-  margin: 28px 0 0;
+  padding: 0;
+  margin: 24px 0;
   list-style: none;
 }
 
 .body li {
-  margin-bottom: 18px;
-  padding-left: 40px;
+  margin: 16px 0;
+  padding-left: 32px;
   position: relative;
-  font-weight: 500;
+  color: #E6EDF3;
 }
 
 .body li::before {
-  content: '▸';
+  content: '•';
   position: absolute;
   left: 0;
   color: var(--color-primary);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 24px;
 }
 
-/* BOLD Feature numbers */
-.feature-number {
-  font-family: var(--font-heading);
-  font-size: 72px;
-  font-weight: 800;
+.body strong {
+  font-weight: 600;
   color: var(--color-primary);
-  opacity: 0.3;
-  position: absolute;
-  top: 60px;
-  right: 70px;
-  line-height: 1;
 }
 
-/* Code block styling - BOLDER */
+/* Code blocks */
 pre {
-  background: var(--bg-terminal);
-  padding: 28px 32px;
-  border-radius: 12px;
-  border-left: 4px solid var(--color-primary);
-  margin-top: 24px;
-  overflow-x: auto;
+  background: #161B22;
   border: 1px solid #30363D;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 24px 0;
+  overflow-x: auto;
 }
 
 pre code {
   font-family: var(--font-heading);
-  font-size: 19px;
-  line-height: 1.65;
+  font-size: 18px;
+  line-height: 1.6;
   color: #E6EDF3;
-  background: transparent;
-  padding: 0;
-  font-weight: 500;
 }
 
-/* Inline code */
 code {
   font-family: var(--font-heading);
-  background: var(--bg-terminal);
+  background: #161B22;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 0.9em;
-  color: #9CDCFE;
-  font-weight: 600;
-  border: 1px solid #30363D;
 }
 
-/* Code block - VS Code Dark style */
-.code-block {
-  background: var(--bg-terminal);
-  padding: 28px 32px;
-  border-radius: 12px;
-  border-left: 4px solid var(--color-primary);
-  margin-top: 24px;
-  border: 1px solid #30363D;
-}
-
-/* Keep code blocks with syntax highlighting, not brand colors */
-.body pre,
-.body pre code,
-.body code,
-.body pre code *,
-.body pre * {
-  color: inherit !important;
-}
-
-.body .hljs-keyword,
-.body pre .hljs-keyword { color: #569CD6 !important; }
-
-.body .hljs-string,
-.body pre .hljs-string { color: #CE9178 !important; }
-
-.body .hljs-comment,
-.body pre .hljs-comment { color: #6A9955 !important; }
-
-.body .hljs-variable,
-.body pre .hljs-variable { color: #9CDCFE !important; }
-
-.body .hljs-title,
-.body pre .hljs-title { color: #DCDCAA !important; }
-
-.body .hljs-function,
-.body pre .hljs-function { color: #DCDCAA !important; }
-
-.body .hljs-number,
-.body pre .hljs-number { color: #B5CEA8 !important; }
-
-.body .hljs-operator,
-.body pre .hljs-operator { color: #D4D4D4 !important; }
-
-.body .hljs-punctuation,
-.body pre .hljs-punctuation { color: #D4D4D4 !important; }
-
-/* Body text elements use brand accent color */
-.body p {
-  color: var(--color-accent);
-}
-
-/* CTA slide - BOLD */
-.cta-content {
-  margin-top: 40px;
-  flex: 1;
-}
-
-.author-row {
-  display: flex;
+/* CTA SLIDE */
+.cta-inner {
+  justify-content: space-between;
   align-items: center;
-  gap: 20px;
-  margin-top: 32px;
-  padding: 24px 28px;
-  background: var(--bg-terminal);
-  border-radius: 12px;
-  border: 2px solid #30363D;
+}
+
+.cta-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.author-photo-wrapper {
+  margin-bottom: 40px;
 }
 
 .author-photo {
-  width: 64px;
-  height: 64px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--color-primary);
+  border: 4px solid var(--color-primary);
 }
 
-.author-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-family: var(--font-heading);
-}
-
-.author-name {
-  font-size: 19px;
+.cta-title {
+  font-family: var(--font-body);
+  font-size: 52px;
+  margin: 0 0 16px 0;
   color: #E6EDF3;
   font-weight: 600;
 }
 
-.author-links {
-  font-size: 15px;
-  color: var(--syntax-comment);
-  font-weight: 500;
-}
-
-/* Footer - BOLD */
-.footer {
-  display: flex;
-  justify-content: flex-end;
-  font-size: 15px;
-  color: #484F58;
+.cta-handle {
   font-family: var(--font-heading);
-  margin-top: 24px;
+  font-size: 24px;
+  color: var(--color-primary);
   font-weight: 600;
 }
 
-.page-count {
-  padding: 8px 14px;
-  border-radius: 6px;
-  background: var(--bg-terminal);
-  border: 1px solid #30363D;
+/* FOOTER */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid #21262D;
+  margin-top: auto;
 }
 
+.footer-cover {
+  border-top: 1px solid #21262D;
+}
+
+.footer-cta {
+  justify-content: center;
+  border-top: none;
+}
+
+.handle {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: #7D8590;
+  font-weight: 500;
+}
+
+.line-num {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: #7D8590;
+  font-weight: 500;
+}
+
+/* Syntax highlighting */
+.hljs-keyword { color: #569CD6; }
+.hljs-string { color: #CE9178; }
+.hljs-comment { color: #6A9955; }
+.hljs-variable { color: #9CDCFE; }
+.hljs-title { color: #DCDCAA; }
+.hljs-function { color: #DCDCAA; }
+.hljs-number { color: #B5CEA8; }
+.hljs-attr { color: #9CDCFE; }
+
 @media print {
-  body {
-    background: #0D1117;
-  }
-  .slide {
-    border: none;
-  }
+  body { background: #0D1117; }
 }

@@ -6,17 +6,19 @@
         <span class="btn minimize"></span>
         <span class="btn maximize"></span>
       </div>
-      <div class="terminal-title">{{brand.name}}</div>
     </div>
     <div class="cover-content">
-      <div class="code-comment">// {{meta.date}}</div>
+      {{#if meta.author}}
+        <div class="author-tag">// {{meta.author}}</div>
+      {{/if}}
       <h1>{{#if meta.title}}{{meta.title}}{{else}}{{slide.title}}{{/if}}</h1>
-      <div class="code-snippet">
-        <span class="keyword">const</span> <span class="variable">author</span> = <span class="string">'{{meta.author}}'</span>;
-      </div>
+      {{#if slide.body}}
+        <div class="subtitle">{{slide.body}}</div>
+      {{/if}}
     </div>
-    <div class="footer">
-      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    <div class="footer footer-cover">
+      <span class="handle">@{{brand.name}}</span>
+      <span class="line-num">line 1:{{totalSlides}}</span>
     </div>
   </div>
 </section>

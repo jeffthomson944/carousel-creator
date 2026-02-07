@@ -6,19 +6,16 @@
         <span class="btn minimize"></span>
         <span class="btn maximize"></span>
       </div>
-      <div class="terminal-title">{{brand.name}}</div>
     </div>
     {{#if slide.title}}
-      <div class="title-wrapper">
-        <span class="line-num">0{{index}}</span>
-        <h2>{{slide.title}}</h2>
-      </div>
+      <h2 class="content-title">{{index}}. {{slide.title}}</h2>
     {{/if}}
     <div class="body">
       {{{slide.html}}}
     </div>
-    <div class="footer">
-      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    <div class="footer footer-content">
+      <span class="handle">@{{brand.name}}</span>
+      <span class="line-num">line {{index}}:{{totalSlides}}</span>
     </div>
   </div>
 </section>
