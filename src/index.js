@@ -51,6 +51,26 @@ async function loadBrandConfig(filePath) {
   };
 }
 
+async function validateBrandAssets(brandConfig) {
+  const validated = { ...brandConfig };
+  const assets = [
+    { key: 'logo', label: 'Brand logo' },
+    { key: 'authorPhoto', label: 'Author photo' }
+  ];
+
+  for (const asset of assets) {
+    const assetPath = brandConfig[asset.key];
+    if (!assetPath) continue;
+    const exists = await fs.pathExists(assetPath);
+    if (!exists) {
+      console.warn(`${asset.label} not found at ${assetPath}. Skipping.`);
+      validated[asset.key] = null;
+    }
+  }
+
+  return validated;
+}
+
 async function run({ input, brand, output, format, template }) {
   const inputExists = await fs.pathExists(input);
   if (!inputExists) {
@@ -60,7 +80,7 @@ async function run({ input, brand, output, format, template }) {
   }
 
   const markdown = await fs.readFile(input, 'utf8');
-  const brandConfig = await loadBrandConfig(brand);
+  const brandConfig = await validateBrandAssets(await loadBrandConfig(brand));
   const parsed = parseMarkdown(markdown);
 
   if (!parsed.slides.length) {
