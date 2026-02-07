@@ -54,8 +54,8 @@ function buildHtml({ meta, slides, brand, template }) {
       index: index + 1,
       template
     };
-    const hasBody = Boolean(slide.markdown && slide.markdown.trim());
-    if (!hasBody) return coverTemplate(context);
+    // First slide = cover, last slide = cta, rest = content
+    if (index === 0) return coverTemplate(context);
     if (index === slides.length - 1) return ctaTemplate(context);
     return contentTemplate(context);
   });
