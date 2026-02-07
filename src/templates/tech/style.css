@@ -113,6 +113,38 @@ body {
 .number { color: var(--syntax-number); }
 .method-name { color: var(--syntax-function); font-weight: 600; }
 
+/* Highlight.js VS Code Dark+ theme classes */
+.hljs-keyword { color: #569CD6; } /* blue - protected, public, function, class, return */
+.hljs-string { color: #CE9178; } /* orange - 'openai', 'gemini' */
+.hljs-comment { color: #6A9955; } /* green - // comments */
+.hljs-variable { color: #9CDCFE; } /* light blue - $provider, $agent */
+.hljs-title { color: #DCDCAA; } /* yellow - class names, function names */
+.hljs-attr { color: #9CDCFE; } /* light blue - object properties */
+.hljs-built_in { color: #DCDCAA; } /* yellow - built-ins */
+.hljs-number { color: #B5CEA8; } /* light green - numbers */
+.hljs-operator { color: #D4D4D4; } /* white - =, =>, :: */
+.hljs-punctuation { color: #D4D4D4; } /* white - brackets, commas */
+.hljs-property { color: #9CDCFE; } /* light blue - properties */
+.hljs-literal { color: #569CD6; } /* blue - true, false, null */
+.hljs-params { color: #9CDCFE; } /* light blue - function parameters */
+.hljs-function { color: #DCDCAA; } /* yellow - function calls */
+.hljs-class { color: #4EC9B0; } /* teal - class definitions */
+.hljs-meta { color: #808080; } /* gray - meta keywords */
+.hljs-tag { color: #569CD6; } /* blue - HTML tags */
+.hljs-name { color: #9CDCFE; } /* light blue - attribute names */
+.hljs-regexp { color: #D16969; } /* red - regex patterns */
+.hljs-selector-tag { color: #D7BA7D; } /* gold - CSS selectors */
+.hljs-selector-class { color: #D7BA7D; } /* gold - CSS classes */
+.hljs-selector-id { color: #D7BA7D; } /* gold - CSS ids */
+.hljs-attribute { color: #9CDCFE; } /* light blue - HTML attributes */
+.hljs-section { color: #DCDCAA; } /* yellow - section headings */
+.hljs-bullet { color: #D4D4D4; } /* white - list bullets */
+.hljs-emphasis { color: #D4D4D4; font-style: italic; }
+.hljs-strong { color: #569CD6; font-weight: bold; }
+.hljs-link { color: #3794FF; text-decoration: underline; }
+.hljs-quote { color: #6A9955; font-style: italic; }
+.hljs-code { color: #D4D4D4; } /* inline code */
+
 /* Cover slide */
 .cover h1 {
   font-family: var(--font-heading);

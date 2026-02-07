@@ -1,4 +1,19 @@
 const { marked } = require('marked');
+const hljs = require('highlight.js');
+
+// Configure marked with custom renderer for syntax highlighting
+const renderer = new marked.Renderer();
+renderer.code = function(code, language) {
+  if (language && hljs.getLanguage(language)) {
+    try {
+      const highlighted = hljs.highlight(code, { language }).value;
+      return `<pre><code class="hljs language-${language}">${highlighted}</code></pre>`;
+    } catch (__) {}
+  }
+  return `<pre><code>${code}</code></pre>`;
+};
+
+marked.setOptions({ renderer });
 
 function parseFrontmatter(lines) {
   const meta = {};
