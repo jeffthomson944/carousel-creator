@@ -100,9 +100,6 @@ class CreateTaskTool extends Tool
 
 ---
 
-# Upgrade Today
-```bash
-composer require logixsol/laragent
-```
+# function UpgradeToday
 
-Read the full docs at laragent.ai
+Check docs.laragent.ai
