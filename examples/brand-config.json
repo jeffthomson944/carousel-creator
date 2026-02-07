@@ -1,9 +1,9 @@
 {
   "name": "My Brand",
   "colors": {
-    "primary": "#0A66C2",
-    "secondary": "#FFFFFF",
-    "accent": "#0F172A"
+    "primary": "#095d65",
+    "secondary": "#f7efe2",
+    "accent": "#C0C0C0"
   },
   "logo": "./logo.png",
   "authorPhoto": "./author.jpg"

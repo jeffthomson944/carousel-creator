@@ -194,7 +194,7 @@ body {
   font-family: var(--font-heading);
   font-size: 38px;
   margin: 0;
-  color: var(--color-primary);
+  color: var(--syntax-comment);
   font-weight: 600;
 }
 
@@ -233,9 +233,39 @@ body {
 /* Keep code blocks with syntax highlighting, not brand colors */
 .body pre,
 .body pre code,
-.body code {
-  color: inherit; /* Uses highlight.js syntax colors */
+.body code,
+.body pre code *,
+.body pre * {
+  color: inherit !important; /* Uses highlight.js syntax colors, override brand */
 }
+
+/* Specific highlight.js classes should use their syntax colors */
+.body .hljs-keyword,
+.body pre .hljs-keyword { color: #569CD6 !important; }
+
+.body .hljs-string,
+.body pre .hljs-string { color: #CE9178 !important; }
+
+.body .hljs-comment,
+.body pre .hljs-comment { color: #6A9955 !important; }
+
+.body .hljs-variable,
+.body pre .hljs-variable { color: #9CDCFE !important; }
+
+.body .hljs-title,
+.body pre .hljs-title { color: #DCDCAA !important; }
+
+.body .hljs-function,
+.body pre .hljs-function { color: #DCDCAA !important; }
+
+.body .hljs-number,
+.body pre .hljs-number { color: #B5CEA8 !important; }
+
+.body .hljs-operator,
+.body pre .hljs-operator { color: #D4D4D4 !important; }
+
+.body .hljs-punctuation,
+.body pre .hljs-punctuation { color: #D4D4D4 !important; }
 
 /* Code block styling */
 pre {
