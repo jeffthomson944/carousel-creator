@@ -194,6 +194,35 @@ body {
 }
 
 /* Code block styling */
+pre {
+  background: var(--bg-terminal);
+  padding: 24px 28px;
+  border-radius: 8px;
+  border-left: 3px solid var(--color-primary);
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+pre code {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 1.6;
+  color: #D4D4D4;
+  background: transparent;
+  padding: 0;
+}
+
+/* Inline code */
+code {
+  font-family: var(--font-heading);
+  background: var(--bg-terminal);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #9CDCFE;
+}
+
+/* Code block - VS Code Dark style */
 .code-block {
   background: var(--bg-terminal);
   padding: 24px 28px;
