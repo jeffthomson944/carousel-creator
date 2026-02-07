@@ -1,0 +1,46 @@
+<section class="slide cta">
+  <div class="slide-inner">
+    <div class="terminal-header">
+      <div class="terminal-buttons">
+        <span class="btn close"></span>
+        <span class="btn minimize"></span>
+        <span class="btn maximize"></span>
+      </div>
+      <div class="terminal-title">{{brand.name}}</div>
+    </div>
+    <div class="cta-content">
+      {{#if slide.title}}
+        <div class="title-wrapper">
+          <span class="line-num">0{{index}}</span>
+          <h2>{{slide.title}}</h2>
+        </div>
+      {{/if}}
+      <div class="body">
+        {{{slide.html}}}
+      </div>
+    </div>
+    {{#if brand.authorPhoto}}
+      <div class="author-row">
+        <img class="author-photo" src="file://{{brand.authorPhoto}}" alt="{{meta.author}}" />
+        <div class="author-info">
+          <div class="author-name"><span class="keyword">const</span> dev = <span class="string">'{{meta.author}}'</span>;</div>
+          <div class="author-links">
+            <span class="comment">// Follow for more</span>
+          </div>
+        </div>
+      </div>
+    {{else if meta.author}}
+      <div class="author-row">
+        <div class="author-info">
+          <div class="author-name"><span class="keyword">const</span> dev = <span class="string">'{{meta.author}}'</span>;</div>
+          <div class="author-links">
+            <span class="comment">// Follow for more</span>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>

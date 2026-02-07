@@ -1,0 +1,24 @@
+<section class="slide content">
+  <div class="slide-inner">
+    <div class="terminal-header">
+      <div class="terminal-buttons">
+        <span class="btn close"></span>
+        <span class="btn minimize"></span>
+        <span class="btn maximize"></span>
+      </div>
+      <div class="terminal-title">{{brand.name}}</div>
+    </div>
+    {{#if slide.title}}
+      <div class="title-wrapper">
+        <span class="line-num">0{{index}}</span>
+        <h2>{{slide.title}}</h2>
+      </div>
+    {{/if}}
+    <div class="body">
+      {{{slide.html}}}
+    </div>
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>
