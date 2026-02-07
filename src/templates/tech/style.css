@@ -145,13 +145,13 @@ body {
 .hljs-quote { color: #6A9955; font-style: italic; }
 .hljs-code { color: #D4D4D4; } /* inline code */
 
-/* Cover slide */
+/* Cover slide - Main title uses VS Code comment color (green) */
 .cover h1 {
   font-family: var(--font-heading);
   font-size: 58px;
   line-height: 1.2;
   margin: 24px 0 0 0;
-  color: #fff;
+  color: var(--syntax-comment);
   font-weight: 700;
 }
 
@@ -194,14 +194,14 @@ body {
   font-family: var(--font-heading);
   font-size: 38px;
   margin: 0;
-  color: #fff;
+  color: var(--color-primary);
   font-weight: 600;
 }
 
 .body {
   font-size: 22px;
   line-height: 1.7;
-  color: #D4D4D4;
+  color: var(--color-accent);
   font-family: var(--font-body);
 }
 
@@ -223,6 +223,18 @@ body {
   left: 0;
   color: var(--color-primary);
   font-weight: 600;
+}
+
+/* Body text elements use brand accent color */
+.body p {
+  color: var(--color-accent);
+}
+
+/* Keep code blocks with syntax highlighting, not brand colors */
+.body pre,
+.body pre code,
+.body code {
+  color: inherit; /* Uses highlight.js syntax colors */
 }
 
 /* Code block styling */
