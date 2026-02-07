@@ -1,0 +1,46 @@
+<section class="slide cta">
+  <div class="slide-inner">
+    <div class="grid-lines">
+      <div class="grid-line v1"></div>
+      <div class="grid-line v2"></div>
+      <div class="grid-line v3"></div>
+    </div>
+    <div class="brand-row">
+      {{#if brand.logo}}
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="{{brand.name}}" />
+      {{/if}}
+      <div class="brand-name">{{brand.name}}</div>
+    </div>
+    <div class="cta-content">
+      <div class="section-label">FINAL</div>
+      <div class="horizontal-rule accent"></div>
+      {{#if slide.title}}
+        <h2>{{slide.title}}</h2>
+      {{/if}}
+      <div class="body">
+        {{{slide.html}}}
+      </div>
+    </div>
+    {{#if brand.authorPhoto}}
+      <div class="author-row">
+        <div class="vertical-line"></div>
+        <img class="author-photo" src="file://{{brand.authorPhoto}}" alt="{{meta.author}}" />
+        <div class="author-info">
+          <div class="author-label">AUTHOR</div>
+          <div class="author-name">{{meta.author}}</div>
+        </div>
+      </div>
+    {{else if meta.author}}
+      <div class="author-row no-photo">
+        <div class="vertical-line"></div>
+        <div class="author-info">
+          <div class="author-label">AUTHOR</div>
+          <div class="author-name">{{meta.author}}</div>
+        </div>
+      </div>
+    {{/if}}
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<section class="slide cover">
+  <div class="slide-inner">
+    <div class="grid-lines">
+      <div class="grid-line v1"></div>
+      <div class="grid-line v2"></div>
+      <div class="grid-line v3"></div>
+    </div>
+    <div class="brand-row">
+      {{#if brand.logo}}
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="{{brand.name}}" />
+      {{/if}}
+      <div class="brand-name">{{brand.name}}</div>
+    </div>
+    <div class="cover-content">
+      <div class="meta-label">{{meta.date}}</div>
+      <h1>{{#if meta.title}}{{meta.title}}{{else}}{{slide.title}}{{/if}}</h1>
+      {{#if meta.author}}
+        <div class="meta-author">{{meta.author}}</div>
+      {{/if}}
+    </div>
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>

@@ -2,7 +2,7 @@
   <div class="slide-inner">
     <div class="brand-row">
       {{#if brand.logo}}
-        <img class="brand-logo" src="file://{{brand.logo}}" alt="Brand logo" />
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="{{brand.name}}" />
       {{/if}}
       <div class="brand-name">{{brand.name}}</div>
     </div>
@@ -14,14 +14,12 @@
         {{{slide.html}}}
       </div>
     </div>
-    <div class="author-row">
-      {{#if brand.authorPhoto}}
-        <img class="author-photo" src="file://{{brand.authorPhoto}}" alt="Author" />
-      {{/if}}
-      {{#if meta.author}}
+    {{#if brand.authorPhoto}}
+      <div class="author-row">
+        <img class="author-photo" src="file://{{brand.authorPhoto}}" alt="{{meta.author}}" />
         <div class="author-name">{{meta.author}}</div>
-      {{/if}}
-    </div>
+      </div>
+    {{/if}}
     <div class="footer">
       <span class="page-count">{{index}} / {{totalSlides}}</span>
     </div>

@@ -3,12 +3,9 @@ const path = require('path');
 const Handlebars = require('handlebars');
 
 const TEMPLATE_DIR = path.join(__dirname, '..', 'templates');
-const STYLE_PATH = path.join(__dirname, '..', 'styles', 'carousel.css');
 
 function resolveTemplateDir(template) {
-  const templateDir = template && template !== 'default'
-    ? path.join(TEMPLATE_DIR, template)
-    : TEMPLATE_DIR;
+  const templateDir = path.join(TEMPLATE_DIR, template || 'default');
 
   if (!fs.existsSync(templateDir)) {
     const err = new Error(`Template not found: ${template || 'default'}`);
@@ -38,9 +35,16 @@ function loadTemplate(name, templateDir) {
 }
 
 function buildHtml({ meta, slides, brand, template }) {
-  const css = fs.readFileSync(STYLE_PATH, 'utf8');
-  const brandStyle = `\n:root {\n  --primary: ${brand.colors.primary};\n  --secondary: ${brand.colors.secondary};\n  --accent: ${brand.colors.accent};\n  --heading-font: '${brand.fonts.heading}', sans-serif;\n  --body-font: '${brand.fonts.body}', sans-serif;\n}\n`;
   const templateDir = resolveTemplateDir(template);
+  const stylePath = path.join(templateDir, 'style.css');
+  
+  // Load template-specific CSS and inject brand colors
+  let css = fs.readFileSync(stylePath, 'utf8');
+  
+  // Inject brand colors into CSS variables
+  css = css.replace(/\{\{brand\.colors\.primary\}\}/g, brand.colors.primary);
+  css = css.replace(/\{\{brand\.colors\.secondary\}\}/g, brand.colors.secondary);
+  css = css.replace(/\{\{brand\.colors\.accent\}\}/g, brand.colors.accent);
   const coverTemplate = loadTemplate('cover', templateDir);
   const contentTemplate = loadTemplate('content', templateDir);
   const ctaTemplate = loadTemplate('cta', templateDir);
@@ -67,7 +71,7 @@ function buildHtml({ meta, slides, brand, template }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${meta.title || 'Carousel'}</title>
   <style>
-${css}\n${brandStyle}
+${css}
   </style>
 </head>
 <body>

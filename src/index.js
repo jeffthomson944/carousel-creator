@@ -11,10 +11,6 @@ const DEFAULT_BRAND = {
     secondary: '#FFFFFF',
     accent: '#111111'
   },
-  fonts: {
-    heading: 'Inter',
-    body: 'Inter'
-  },
   logo: null,
   authorPhoto: null
 };
@@ -45,7 +41,6 @@ async function loadBrandConfig(filePath) {
     ...DEFAULT_BRAND,
     ...parsed,
     colors: { ...DEFAULT_BRAND.colors, ...(parsed.colors || {}) },
-    fonts: { ...DEFAULT_BRAND.fonts, ...(parsed.fonts || {}) },
     logo: resolveAsset(parsed.logo),
     authorPhoto: resolveAsset(parsed.authorPhoto)
   };

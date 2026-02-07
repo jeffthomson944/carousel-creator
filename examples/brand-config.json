@@ -5,10 +5,6 @@
     "secondary": "#FFFFFF",
     "accent": "#0F172A"
   },
-  "fonts": {
-    "heading": "Inter",
-    "body": "Inter"
-  },
   "logo": "./logo.png",
   "authorPhoto": "./author.jpg"
 }

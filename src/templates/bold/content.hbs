@@ -1,0 +1,23 @@
+<section class="slide content">
+  <div class="slide-inner">
+    <div class="gradient-accent"></div>
+    <div class="brand-row">
+      {{#if brand.logo}}
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="{{brand.name}}" />
+      {{/if}}
+      <div class="brand-name">{{brand.name}}</div>
+    </div>
+    {{#if slide.title}}
+      <div class="title-row">
+        <span class="slide-num">{{index}}</span>
+        <h2>{{slide.title}}</h2>
+      </div>
+    {{/if}}
+    <div class="body">
+      {{{slide.html}}}
+    </div>
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>

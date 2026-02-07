@@ -1,0 +1,20 @@
+<section class="slide cover">
+  <div class="slide-inner">
+    <div class="brand-row">
+      {{#if brand.logo}}
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="{{brand.name}}" />
+      {{/if}}
+      <div class="brand-name">{{brand.name}}</div>
+    </div>
+    <div class="cover-content">
+      <div class="report-meta">REPORT {{meta.date}}</div>
+      <h1>{{#if meta.title}}{{meta.title}}{{else}}{{slide.title}}{{/if}}</h1>
+      {{#if meta.author}}
+        <div class="meta-author">Prepared by {{meta.author}}</div>
+      {{/if}}
+    </div>
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>

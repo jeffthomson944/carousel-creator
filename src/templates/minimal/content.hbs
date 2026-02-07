@@ -1,0 +1,28 @@
+<section class="slide content">
+  <div class="slide-inner">
+    <div class="grid-lines">
+      <div class="grid-line v1"></div>
+      <div class="grid-line v2"></div>
+      <div class="grid-line v3"></div>
+    </div>
+    <div class="brand-row">
+      {{#if brand.logo}}
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="{{brand.name}}" />
+      {{/if}}
+      <div class="brand-name">{{brand.name}}</div>
+    </div>
+    {{#if slide.title}}
+      <div class="title-section">
+        <div class="section-label">SECTION {{index}}</div>
+        <div class="horizontal-rule"></div>
+        <h2>{{slide.title}}</h2>
+      </div>
+    {{/if}}
+    <div class="body">
+      {{{slide.html}}}
+    </div>
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>
