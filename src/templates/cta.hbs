@@ -1,0 +1,29 @@
+<section class="slide cta">
+  <div class="slide-inner">
+    <div class="brand-row">
+      {{#if brand.logo}}
+        <img class="brand-logo" src="file://{{brand.logo}}" alt="Brand logo" />
+      {{/if}}
+      <div class="brand-name">{{brand.name}}</div>
+    </div>
+    <div class="cta-content">
+      {{#if slide.title}}
+        <h2>{{slide.title}}</h2>
+      {{/if}}
+      <div class="body">
+        {{{slide.html}}}
+      </div>
+    </div>
+    <div class="author-row">
+      {{#if brand.authorPhoto}}
+        <img class="author-photo" src="file://{{brand.authorPhoto}}" alt="Author" />
+      {{/if}}
+      {{#if meta.author}}
+        <div class="author-name">{{meta.author}}</div>
+      {{/if}}
+    </div>
+    <div class="footer">
+      <span class="page-count">{{index}} / {{totalSlides}}</span>
+    </div>
+  </div>
+</section>

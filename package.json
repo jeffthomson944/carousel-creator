@@ -1,0 +1,32 @@
+{
+  "name": "carousel-creator",
+  "version": "1.0.0",
+  "description": "LinkedIn-style carousel PDF generator",
+  "main": "src/index.js",
+  "bin": {
+    "carousel-creator": "src/cli.js"
+  },
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/cli.js",
+    "build:html": "node src/cli.js examples/sample-content.md --format html --output ./output",
+    "build:pdf": "node src/cli.js examples/sample-content.md --format pdf --output ./output",
+    "test": "node src/cli.js --help"
+  },
+  "keywords": [
+    "carousel",
+    "linkedin",
+    "pdf",
+    "generator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.0.0",
+    "fs-extra": "^11.0.0",
+    "handlebars": "^4.7.8",
+    "marked": "^9.0.0",
+    "puppeteer": "^21.0.0"
+  }
+}
